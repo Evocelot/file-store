@@ -129,12 +129,13 @@ public class FileController {
 	public ResponseEntity<?> getFileDetailsList(@RequestParam int page,
 			@RequestParam int size,
 			@RequestParam(required = false) String objectId,
+			@RequestParam(required = false) String systemId,
 			@RequestParam(required = false) String label)
 			throws Exception {
 		Pageable pageable = PageRequest.of(page, size, Sort.by("insDate").descending());
 
 		return ResponseEntity
-				.ok(listFileDetailsService.list(objectId, label, pageable));
+				.ok(listFileDetailsService.list(objectId, systemId, label, pageable));
 	}
 
 	/**

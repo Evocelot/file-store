@@ -49,11 +49,13 @@ public class ListFileDetailsService {
      * @return a {@link PaginatedResponse} containing file metadata DTOs
      * @throws BaseException if an error occurs during retrieval
      */
-    public PaginatedResponse<FileEntityWithIdDto> list(String objectId, String label, Pageable pageable)
+    public PaginatedResponse<FileEntityWithIdDto> list(String objectId, String systemId, String label,
+            Pageable pageable)
             throws BaseException {
         Specification<FileEntity> spec = Specification.where(null);
 
         boolean hasObjectId = StringUtils.isNotBlank(objectId);
+        boolean hasSystemId = StringUtils.isNotBlank(systemId);
         boolean hasLabel = StringUtils.isNotBlank(label);
 
         if (hasObjectId && hasLabel) {
@@ -61,6 +63,10 @@ public class ListFileDetailsService {
         } else {
             if (hasObjectId) {
                 spec = spec.and(filterObjectId(objectId));
+            }
+
+            if (hasSystemId) {
+                spec = spec.and(filterSystemId(systemId));
             }
 
             if (hasLabel) {
@@ -92,6 +98,10 @@ public class ListFileDetailsService {
 
     private Specification<FileEntity> filterObjectId(String objectId) {
         return (root, query, cb) -> cb.equal(root.get("objectId"), objectId);
+    }
+
+    private Specification<FileEntity> filterSystemId(String objectId) {
+        return (root, query, cb) -> cb.equal(root.get("systemId"), objectId);
     }
 
     private Specification<FileEntity> filterLabel(String label) {
